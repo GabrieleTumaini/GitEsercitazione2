@@ -24,6 +24,40 @@ namespace GitEsercitazione2
             Books = new List<Book>();
         }
 
+        public void AddBook(Book book)
+        {
+            if (book != null)
+                Books.Add(book);
+
+        }
+
+
+        public int BooksNumber()
+        {
+            return Books.Count;
+        }
+
+        public Book SearchByTitle(string title)
+        {
+            foreach (Book l in Books)
+            {
+                if (l.Title == title)
+                    return l;
+            }
+            return null;
+        }
+
+
+        public List<Book> SearchByAuthor(string author)
+        {
+            List<Book> result = new List<Book>();
+            foreach (Book l in Books)
+            {
+                if (l.Author == author)
+                    result.Add(l);
+            }
+            return result;
+        }
     }
 
 }
