@@ -18,3 +18,21 @@
             NumberOfPages = numberOfPages;
         }
     }
+ 	public override string ToString()
+    	{
+        	return $"Title: '{Title}', Author: {Author}, Year: {PublicationYear}, Publisher: {Publisher}, Pages: {NumberOfPages}";
+    	}
+
+    	public string ReadingTime()
+    	{
+        	if (NumberOfPages < 100)
+        		return "1h";
+        	if (NumberOfPages >= 100 && NumberOfPages <= 200)
+        		return "2h";
+
+        	return ">2h";
+    	}
+    }
+	
+}
+
